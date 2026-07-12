@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 8 Cultural Competence, Health Disparities &amp; Perioperative Care — 100-Question NCLEX/ATI Exam</title>
+<style>
+  :root{
+    --navy:#0f2940;
+    --navy-light:#1b3a57;
+    --teal:#0f9b8e;
+    --teal-light:#e6f7f5;
+    --amber:#d97706;
+    --red:#c0392b;
+    --green:#1e8e5a;
+    --paper:#f7f5f0;
+    --card:#ffffff;
+    --ink:#1c2733;
+    --ink-soft:#5a6a78;
+    --border:#dde3e8;
+    --shadow: 0 2px 10px rgba(15,41,64,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .app{max-width:880px;margin:0 auto;padding:18px 16px 60px;}
+  header.top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    margin-bottom:14px;flex-wrap:wrap;gap:10px;
+  }
+  header.top h1{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size:1.25rem;color:var(--navy);margin:0 0 2px;font-weight:700;
+    letter-spacing:0.2px;
+  }
+  header.top p{margin:0;color:var(--ink-soft);font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;}
+  .badge{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    background:var(--navy);color:#fff;border-radius:20px;
+    padding:6px 14px;font-size:0.8rem;font-weight:600;white-space:nowrap;
+  }
+  .progress-wrap{margin:10px 0 18px;}
+  .progress-bar-bg{
+    width:100%;height:8px;background:#e4e9ed;border-radius:6px;overflow:hidden;
+  }
+  .progress-bar-fill{
+    height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));
+    border-radius:6px;transition:width .25s ease;
+  }
+  .progress-meta{
+    display:flex;justify-content:space-between;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .qtype-tag{
+    display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+    background:var(--teal-light);color:var(--teal);padding:4px 10px;border-radius:20px;
+    margin-bottom:12px;
+  }
+  .qtype-tag.sata{background:#fdecd2;color:var(--amber);}
+  .qtype-tag.tab{background:#e7e9fb;color:#4338ca;}
+  .qtype-tag.comparison{background:#fdeaea;color:var(--red);}
+  .qtype-tag.bowtie{background:#e3f3ec;color:var(--green);}
+  .stem{font-size:1.08rem;line-height:1.55;margin-bottom:16px;color:var(--ink);}
+  .hint-line{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;color:var(--ink-soft);
+    font-style:italic;margin:-8px 0 16px;
+  }
+  /* Tabs (EHR style) */
+  .ehr-tabs{margin-bottom:18px;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .ehr-tab-buttons{display:flex;background:#eef1f3;flex-wrap:wrap;}
+  .ehr-tab-btn{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;font-weight:700;
+    padding:9px 14px;cursor:pointer;border:none;background:transparent;color:var(--ink-soft);
+    border-bottom:3px solid transparent;
+  }
+  .ehr-tab-btn.active{background:#fff;color:var(--navy);border-bottom-color:var(--teal);}
+  .ehr-tab-panel{padding:14px 16px;font-size:0.92rem;line-height:1.5;display:none;background:#fff;}
+  .ehr-tab-panel.active{display:block;}
+  /* Comparison table */
+  table.cmp{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.86rem;font-family:'Helvetica Neue',Arial,sans-serif;}
+  table.cmp th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:0.78rem;}
+  table.cmp td{padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.cmp tr:nth-child(even) td{background:#f7f9fa;}
+  /* Options */
+  .options{display:flex;flex-direction:column;gap:9px;margin-bottom:6px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 14px;
+    border:1.5px solid var(--border);border-radius:8px;cursor:pointer;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.93rem;line-height:1.4;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover{border-color:var(--teal);background:var(--teal-light);}
+  .opt input{margin-top:2px;flex-shrink:0;}
+  .opt.selected{border-color:var(--navy);background:#eef3f7;}
+  .opt.correct{border-color:var(--green);background:#eafaf1;}
+  .opt.incorrect{border-color:var(--red);background:#fdeeec;}
+  .opt.disabled{cursor:default;}
+  .opt.disabled:hover{background:inherit;}
+  /* Bowtie */
+  .bowtie-wrap{display:flex;flex-direction:column;gap:18px;margin-bottom:10px;}
+  .bowtie-col h4{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.78rem;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--navy);margin:0 0 8px;
+  }
+  .bowtie-center{
+    text-align:center;font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink-soft);font-size:0.78rem;margin:2px 0;
+  }
+  /* Buttons */
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:10px;}
+  button.btn{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:0.9rem;
+    padding:10px 20px;border-radius:8px;border:none;cursor:pointer;transition:opacity .15s;
+  }
+  button.btn:disabled{opacity:0.4;cursor:not-allowed;}
+  button.btn.primary{background:var(--navy);color:#fff;}
+  button.btn.primary:hover:not(:disabled){opacity:0.88;}
+  button.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  button.btn.ghost:hover:not(:disabled){background:#eef3f7;}
+  /* Rationale */
+  .rationale-box{
+    margin-top:18px;padding:16px 18px;border-radius:8px;border-left:5px solid var(--teal);
+    background:var(--teal-light);font-size:0.92rem;line-height:1.55;
+  }
+  .rationale-box.wrong{border-left-color:var(--red);background:#fdf2f1;}
+  .rationale-box h5{
+    margin:0 0 8px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.8rem;
+    text-transform:uppercase;letter-spacing:0.05em;
+  }
+  .rationale-box.right h5{color:var(--green);}
+  .rationale-box.wrong h5{color:var(--red);}
+  /* Nav grid */
+  .navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0 4px;}
+  .navcell{
+    aspect-ratio:1;border-radius:5px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.68rem;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border);
+    background:#fff;color:var(--ink-soft);
+  }
+  .navcell.answered{background:#dfe9ee;color:var(--navy);border-color:#c3d3dc;}
+  .navcell.correct{background:var(--green);color:#fff;border-color:var(--green);}
+  .navcell.incorrect{background:var(--red);color:#fff;border-color:var(--red);}
+  .navcell.current{outline:2px solid var(--navy);outline-offset:1px;}
+  /* Score summary */
+  .summary{text-align:center;padding:30px 18px;}
+  .summary .score-circle{
+    width:160px;height:160px;border-radius:50%;
+    border:10px solid var(--teal);display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .summary .score-circle .num{font-size:2.4rem;font-weight:800;color:var(--navy);}
+  .cat-breakdown{text-align:left;max-width:520px;margin:24px auto 0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.85rem;}
+  .cat-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);}
+  .toolbar{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+  footer{
+    text-align:center;color:var(--ink-soft);font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:0.75rem;margin-top:30px;
+  }
+  .start-screen{padding:30px 10px;}
+  .start-screen h2{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--navy);}
+  .start-screen ul{font-family:'Helvetica Neue',Arial,sans-serif;font-size:0.9rem;line-height:1.7;color:var(--ink-soft);}
+  @media (max-width:520px){
+    .navgrid{grid-template-columns:repeat(8,1fr);}
+    .card{padding:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>🌐 Culture, Complementary Health &amp; Perioperative Care — Week 8 Exam</h1>
+      <p>100 ATI/NCLEX-style questions · Culture, CIH, and Pre/Intra/Postop Care</p>
+    </div>
+    <div class="badge" id="scoreBadge">Score: 0 / 0</div>
+  </header>
+
+  <div id="startScreen" class="card start-screen">
+    <h2>Before you begin</h2>
+    <ul>
+      <li><strong>100 questions</strong> covering cultural competence, health disparities, traditional/cultural healing practices, complementary and integrative health (CIH), and the pre-, intra-, and postoperative client.</li>
+      <li>Mixed formats: multiple choice, select-all-that-apply (SATA), EHR tab/chart-review, comparison-chart, and bowtie items.</li>
+      <li>Each question is scored immediately with a full rationale — including why the wrong answers are wrong.</li>
+      <li>Use the grid at the bottom of any question to jump around, or just go question-by-question.</li>
+      <li>Your progress is saved in this browser, so you can close and come back.</li>
+    </ul>
+    <div class="toolbar">
+      <button class="btn primary" onclick="startExam()">Start Exam</button>
+      <button class="btn ghost" onclick="resetExam()">Reset Saved Progress</button>
+    </div>
+  </div>
+
+  <div id="examScreen" style="display:none;">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progFill" style="width:0%"></div></div>
+      <div class="progress-meta">
+        <span id="progText">Question 1 of 100</span>
+        <span id="progAnswered">0 answered</span>
+      </div>
+    </div>
+    <div class="card" id="qCard"></div>
+    <div class="navgrid" id="navGrid"></div>
+  </div>
+
+  <div id="summaryScreen" style="display:none;" class="card summary">
+    <h2 style="font-family:'Helvetica Neue',Arial,sans-serif;color:var(--navy);">Exam Complete</h2>
+    <div class="score-circle"><div><div class="num" id="finalPct">0%</div></div></div>
+    <p style="font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink-soft);" id="finalScoreText"></p>
+    <div class="cat-breakdown" id="catBreakdown"></div>
+    <div class="toolbar">
+      <button class="btn primary" onclick="reviewMissed()">Review Missed Questions</button>
+      <button class="btn ghost" onclick="restartExam()">Retake Exam</button>
+    </div>
+  </div>
+
+  <footer>Built from your Week 8 fundamentals notes · For personal study use only</footer>
+</div>
+
+<script id="qdata" type="application/json">
+[{"id": 1, "type": "mc", "stem": "A nurse is caring for a client from a culture unfamiliar to the nurse. What is the nurse's FIRST priority action?", "options": ["Perform a cultural assessment by asking the client open-ended questions about their beliefs and preferences", "Apply general knowledge about the client's ethnic group to the plan of care", "Ask a family member to explain the client's cultural practices", "Proceed with standard care since cultural beliefs rarely affect treatment"], "answer": 0, "rationale": "Assessment is always the first priority before implementing culturally based interventions. The nurse should ask the individual client open-ended questions rather than assuming beliefs based on ethnicity - diversity does NOT mean every member of a group shares the same beliefs."}, {"id": 2, "type": "mc", "stem": "Which statement BEST demonstrates cultural competence, as opposed to cultural awareness alone?", "options": ["The nurse integrates knowledge of the client's cultural beliefs directly into the plan of care while maintaining safety", "The nurse recognizes that their own culture differs from the client's but takes no further action", "The nurse memorizes facts about every major world culture", "The nurse avoids discussing culture with clients entirely to prevent offense"], "answer": 0, "rationale": "Cultural competence is the ability to integrate effective nursing care while respecting individual cultural beliefs (using both emic and etic knowledge) - it goes beyond simple awareness (recognizing differences exist) to actively incorporating that understanding into care. Cultural competence is an ongoing process, not a one-time achievement or a memorization exercise."}, {"id": 3, "type": "mc", "stem": "A nurse explains to a student that 'emic knowledge' refers to which of the following?", "options": ["The client's own insider perspective and explanation of their cultural practices", "The nurse's outsider, evidence-based professional perspective", "A standardized checklist used for every client regardless of background", "Information found only in nursing textbooks"], "answer": 0, "rationale": "Emic knowledge is the insider's perspective of a culture - for example, when a client explains why a practice like cupping is important to them. This differs from etic knowledge, which is the nurse's outsider, evidence-based professional perspective; culturally competent care balances both."}, {"id": 4, "type": "mc", "stem": "A client from a culture where family plays a central role in medical decision-making has family members who want to make treatment decisions on the client's behalf. The client is alert, oriented, and competent. What is the nurse's PRIORITY action?", "options": ["Determine the client's own wishes regarding decision-making first", "Automatically defer all decisions to the family per their cultural preference", "Exclude the family entirely from any discussions", "Make the decision for the client based on standard protocol"], "answer": 0, "rationale": "While family involvement should be respected according to client wishes, the nurse must first determine what the competent client themselves wants regarding decision-making authority - family involvement per client PREFERENCE is expected; family overriding a competent client's wishes WITHOUT consent is an unexpected, concerning finding."}, {"id": 5, "type": "mc", "stem": "A client requests to continue a traditional healing practice that does not conflict with the prescribed medical treatment. What is the nurse's BEST response?", "options": ["Support and preserve the practice since it is safe and important to the client", "Discourage the practice since it is not evidence-based", "Ignore the request and proceed with only conventional treatment", "Report the client's request to the ethics committee"], "answer": 0, "rationale": "This reflects Leininger's mode of Preservation/Maintenance - supporting beneficial cultural practices when they are safe. The nurse should preserve cultural practices whenever they do not pose a safety risk, rather than automatically discouraging them for lacking a Western evidence base."}, {"id": 6, "type": "mc", "stem": "A client's cultural and religious practice requires taking medication at specific times that conflict with meal-based prayer rituals. Using Leininger's framework, what is the MOST appropriate nursing action?", "options": ["Accommodate/negotiate by adjusting the medication schedule around prayer times when safe to do so", "Repattern the client's beliefs by explaining why the schedule cannot change", "Preserve the current schedule exactly as ordered with no modification", "Refuse to adjust care and document the client as noncompliant"], "answer": 0, "rationale": "This reflects Leininger's mode of Accommodation/Negotiation - adapting practices for safety and finding a safe compromise, such as adjusting a medication schedule around prayer times. Repatterning is reserved for practices that are actually harmful, which this scenario does not describe."}, {"id": 7, "type": "mc", "stem": "A client is using an herbal remedy given by a traditional cultural healer that the nurse determines poses a significant safety risk when combined with prescribed chemotherapy. Using Leininger's framework, what is the appropriate nursing action?", "options": ["Repattern by educating the client about the unsafe interaction while respecting their beliefs", "Preserve the practice without any further discussion since it is culturally important", "Ignore the practice since discussing it might offend the client", "Immediately discontinue the client's chemotherapy instead"], "answer": 0, "rationale": "Repatterning/Restructuring is used to help modify genuinely HARMFUL practices through education - this is the appropriate mode when a cultural practice creates real safety risk (unlike safe practices, which should be preserved or accommodated). The nurse should educate respectfully rather than dismissing the client's beliefs."}, {"id": 8, "type": "mc", "stem": "Which nursing action reflects an UNEXPECTED, concerning finding related to cultural competence?", "options": ["The nurse makes assumptions about the client's beliefs based solely on their ethnicity", "The client discusses their cultural beliefs openly with the nurse", "The care plan reflects the client's individual cultural preferences", "The client reports feeling respected by the healthcare team"], "answer": 0, "rationale": "Making assumptions about a client's beliefs based on ethnicity alone is a classic unexpected finding and a form of stereotyping - diversity does not mean every member of a cultural group holds identical beliefs. Individualized assessment, open discussion, and a care plan reflecting client preferences are all expected, positive findings."}, {"id": 9, "type": "mc", "stem": "A client has difficulty understanding discharge instructions due to low health literacy, not a language barrier. Which nursing action is MOST appropriate?", "options": ["Use plain language and the Teach-Back method to confirm understanding", "Provide only written materials at a college reading level for accuracy", "Assume the client understands because they nodded along", "Skip discharge teaching since the client seems confused"], "answer": 0, "rationale": "For clients with low health literacy, using plain language and the Teach-Back method (having the client explain instructions in their own words) is the gold standard for confirming true understanding. The nurse should never assume understanding simply because a client nods."}, {"id": 10, "type": "sata", "stem": "A nurse is preparing to use a medical interpreter for a client with a significant language barrier. Select ALL appropriate nursing actions.", "options": ["Obtain a certified medical interpreter", "Speak directly to the client, not the interpreter", "Use the client's young child as the interpreter for convenience", "Maintain eye contact with the client", "Pause frequently to allow for interpretation", "Rely on a translation app for obtaining informed consent"], "answer": [0, 1, 3, 4], "rationale": "Appropriate actions include using a certified medical interpreter, speaking directly to the client, maintaining eye contact with the client (not the interpreter), and pausing frequently for accurate interpretation. Using children, untrained staff, family members, or translation apps for complex medical information or informed consent is inappropriate and can compromise accuracy and confidentiality."}, {"id": 11, "type": "mc", "stem": "A nurse is communicating with a client who has hearing loss. Which nursing action is MOST appropriate?", "options": ["Face the client directly, speak clearly at a normal pace, and reduce background noise", "Speak loudly and slowly while turning away to write notes", "Cover the mouth while speaking to avoid distracting the client", "Communicate exclusively through a family member"], "answer": 0, "rationale": "For clients with hearing loss, the nurse should face the client directly, maintain eye contact, speak clearly at a NORMAL pace (not loudly or slowly), and reduce background noise. Shouting, turning away, or covering the mouth all impair the client's ability to read lips and understand speech."}, {"id": 12, "type": "mc", "stem": "A nurse begins a shift and meets a new client for the first time. According to the nursing process, when should the cultural assessment begin?", "options": ["At the first client encounter, guiding the entire nursing process", "Only after the client specifically requests cultural accommodations", "Only during the discharge planning phase", "Cultural assessment is optional and not part of routine nursing care"], "answer": 0, "rationale": "The cultural assessment begins with the first client encounter and continues to guide the entire nursing process (assessment, diagnosis, planning, implementation, and evaluation) - it is not optional, and it should never be delayed until a specific request or the discharge phase."}, {"id": 13, "type": "mc", "stem": "A nurse personally disagrees with a client's cultural beliefs about a treatment decision. What is the nurse's appropriate professional response?", "options": ["Maintain professionalism and provide unbiased, respectful care regardless of personal beliefs", "Refuse to care for the client and request reassignment", "Try to persuade the client to change their beliefs to match the nurse's own views", "Document the disagreement in the client's chart as a behavioral concern"], "answer": 0, "rationale": "When a nurse personally disagrees with a client's cultural beliefs, the appropriate action is to maintain professionalism and provide unbiased care - reflecting on personal biases to reduce their impact on care, rather than imposing personal beliefs, refusing care, or documenting disagreement as a client behavioral issue."}, {"id": 14, "type": "mc", "stem": "Using Leininger's Sunrise Enabler, which assessment category would include a client's employment status, insurance coverage, and income?", "options": ["Economic factors", "Kinship and social factors", "Religious/spiritual factors", "Biological factors"], "answer": 0, "rationale": "Economic factors within the Sunrise Enabler specifically assess employment, insurance, and income to help the nurse understand healthcare access. Kinship assesses support systems/decision-makers, religious/spiritual factors assess practices and beliefs, and biological factors assess family history and genetics."}, {"id": 15, "type": "mc", "stem": "A client from a culture with strong traditional beliefs about illness refuses a recommended treatment because it conflicts with their beliefs. What is the nurse's BEST initial approach?", "options": ["Assess further and attempt to negotiate a safe alternative that respects the client's beliefs when possible", "Immediately involve the ethics committee to override the client's decision", "Tell the client their beliefs are incorrect and proceed with treatment regardless", "Discharge the client from care since they are being noncompliant"], "answer": 0, "rationale": "When cultural practices conflict with treatment, the nurse should first assess and negotiate safe alternatives whenever possible, rather than immediately attempting to override or dismiss the client's beliefs. This reflects the core goal of culturally competent care: safe, individualized, respectful, holistic care."}, {"id": 16, "type": "mc", "stem": "A nurse is caring for a client who has missed multiple follow-up appointments. Which nursing action should occur FIRST?", "options": ["Assess for barriers to care, such as transportation, finances, or scheduling conflicts", "Document the client as noncompliant and discharge them from the practice", "Assume the client does not value their health", "Reschedule the appointment without further investigation"], "answer": 0, "rationale": "NCLEX consistently tests identifying barriers to care BEFORE planning or implementing interventions. Missed appointments are a classic unexpected finding suggesting an underlying barrier (transportation, finances, health literacy) that must be assessed rather than assumed or judged."}, {"id": 17, "type": "mc", "stem": "Which of the following is the correct definition of health disparities?", "options": ["Differences in health outcomes or access to healthcare experienced by vulnerable populations due to social, economic, environmental, or systemic barriers", "Providing everyone with the exact same healthcare resources regardless of need", "A client's personal ability to understand health information", "A framework for cultural assessment during the nursing process"], "answer": 0, "rationale": "Health disparities specifically refer to differences in health outcomes or access to care experienced by vulnerable populations due to social, economic, environmental, or systemic barriers - distinct from health literacy (a client's ability to understand health information) or health equality (same resources for everyone)."}, {"id": 18, "type": "mc", "stem": "A nurse is comparing health equity and health equality. Which statement is CORRECT?", "options": ["Health equity means giving clients what they individually need to achieve their highest level of health, while health equality means giving everyone the same resources", "Health equity and health equality are interchangeable terms", "Health equality means individualizing care based on specific client needs", "Health equity means providing identical discharge instructions to every client"], "answer": 0, "rationale": "Health equity is about fairness - giving clients what they specifically need (e.g., transportation vouchers for those who cannot travel), while health equality means giving everyone the same resources regardless of individual need. Equity accounts for individual circumstances; equality does not."}, {"id": 19, "type": "mc", "stem": "A client reports they cannot afford their prescribed medications. What is the nurse's PRIORITY nursing action?", "options": ["Assess financial barriers and refer the client to social work or financial assistance resources", "Tell the client to simply skip doses to make the medication last longer", "Document the finding with no further action needed", "Assume the client is not taking their health seriously"], "answer": 0, "rationale": "When a client identifies a financial barrier to medication access, the priority nursing action is to assess the barrier further and refer to appropriate resources (social work, financial counseling, assistance programs) - never to suggest unsafe medication rationing or to make assumptions about the client's motivation."}, {"id": 20, "type": "mc", "stem": "Which Social Determinant of Health (SDOH) factor is MOST directly addressed by arranging transportation resources or offering telehealth services?", "options": ["Transportation", "Health insurance", "Education", "Language"], "answer": 0, "rationale": "Transportation barriers directly cause missed appointments and medication delays; arranging transportation resources or offering telehealth are the direct nursing interventions for this specific SDOH factor, as distinguished from insurance (financial counseling), education (Teach-Back), or language (certified interpreters)."}, {"id": 21, "type": "mc", "stem": "A nurse is caring for an older adult living in poverty with limited English proficiency who also has a chronic illness. What concept describes this client's situation of having MULTIPLE overlapping risk factors simultaneously?", "options": ["Intersectionality", "Health equality", "Cultural awareness", "Personal health literacy"], "answer": 0, "rationale": "Intersectionality describes multiple overlapping factors that increase health disparities simultaneously. The nursing priority for a client with intersectionality is to assess ALL contributing barriers comprehensively, not just address one factor in isolation."}, {"id": 22, "type": "mc", "stem": "A nurse is caring for a client who identifies as LGBTQ+ and appears withdrawn during the admission interview. What is the nurse's PRIORITY action?", "options": ["Use the client's preferred name and pronouns, provide a nonjudgmental approach, and assess for psychosocial needs including depression and suicide risk", "Avoid asking about gender identity to prevent discomfort", "Document the client's sexual orientation without further assessment", "Refer the client to a specialist without conducting a personal assessment"], "answer": 0, "rationale": "LGBTQ+ clients face increased risk of bullying, depression, substance use, and suicide due to discrimination. The nurse should use the client's preferred name/pronouns, provide inclusive nonjudgmental care, and specifically assess for mental health concerns including depression and suicide risk - avoiding the topic entirely would miss critical safety assessment."}, {"id": 23, "type": "mc", "stem": "Which nursing action BEST demonstrates the use of the Teach-Back method to evaluate health literacy?", "options": ["Asking the client to explain, in their own words, how they will take their new medication at home", "Asking the client 'Do you understand?' and accepting a simple yes", "Providing written materials only, with no verbal follow-up", "Assuming understanding because the client did not ask questions"], "answer": 0, "rationale": "The Teach-Back method requires the client to explain instructions in their own words to confirm true understanding - simply asking 'do you understand?' or assuming comprehension based on silence or nodding does not verify actual health literacy."}, {"id": 24, "type": "mc", "stem": "A nurse is identifying vulnerable populations at highest risk for poor health outcomes. Which group would the nurse include in this category?", "options": ["Homeless individuals, veterans, and clients with chronic illness or limited English proficiency", "Only clients with private health insurance", "Only clients who are fluent English speakers", "Only clients without any chronic conditions"], "answer": 0, "rationale": "Vulnerable populations include older adults, individuals experiencing poverty, those with chronic illness or disabilities, homeless individuals, immigrants/refugees, veterans, clients with limited English proficiency, and LGBTQ+ individuals experiencing discrimination - groups at increased risk due to social, economic, environmental, or health-related barriers."}, {"id": 25, "type": "mc", "stem": "A nurse is evaluating whether health disparity interventions have been effective for a client. Which finding indicates SUCCESSFUL evaluation?", "options": ["The client attends follow-up appointments and demonstrates medication adherence", "The client continues to miss appointments without explanation", "The client is unable to explain their prescribed medications", "The client avoids healthcare due to prior discriminatory experiences"], "answer": 0, "rationale": "Successful evaluation of interventions addressing health disparities includes the client attending follow-up appointments, verbalizing understanding, accessing prescribed medications, and demonstrating adherence - the other options represent unexpected findings indicating the barriers have not been adequately addressed."}, {"id": 26, "type": "mc", "stem": "Organizational health literacy refers to which of the following?", "options": ["The healthcare organization's responsibility to make information understandable and accessible to clients", "A client's individual ability to read and understand medical information", "A client's socioeconomic status", "The nurse's personal understanding of a disease process"], "answer": 0, "rationale": "Organizational health literacy is the HEALTHCARE ORGANIZATION'S responsibility to provide interpreters, readable materials, and culturally appropriate education - distinguishing it from personal health literacy, which is the client's individual ability to obtain, understand, and use health information. The organization shares responsibility, not just the patient."}, {"id": 27, "type": "mc", "stem": "A nurse is caring for a client with a physical disability that limits mobility and communication. Which SDOH-related nursing action is MOST appropriate?", "options": ["Adapt care and provide reasonable accommodations to meet the client's specific needs", "Provide the exact same standard care given to all other clients regardless of disability", "Assume the client cannot participate in their own care decisions", "Delay care until the disability is fully resolved"], "answer": 0, "rationale": "For clients with disabilities, the nurse should adapt care and provide accommodations for limited mobility or communication - this reflects health EQUITY (individualized needs) rather than health equality (identical treatment for everyone), and disability does not equate to an inability to participate in care decisions."}, {"id": 28, "type": "mc", "stem": "A nurse notices circular bruising marks on a client's back during assessment. The client explains this is from a traditional healing practice called cupping. What is the nurse's PRIORITY action?", "options": ["Assess the marks for safety (e.g., burns, skin breakdown) without judgment and document the finding", "Immediately report the finding to child protective services or adult protective services", "Tell the client this practice is medically unnecessary and should be stopped", "Ignore the marks since they are related to a cultural practice"], "answer": 0, "rationale": "The nurse should assess traditional practices like cupping for safety (checking for burns or skin injury) without judgment, then document the finding. Unless there is evidence of abuse or genuine harm, immediately reporting to protective services or dismissively criticizing the practice would be inappropriate and could damage the therapeutic relationship."}, {"id": 29, "type": "mc", "stem": "Which statement about traditional/indigenous medicine is MOST accurate?", "options": ["Traditional medicine is often used alongside conventional Western medicine, not necessarily instead of it", "Traditional medicine always replaces the need for conventional medical treatment", "Traditional medicine has no relevance to modern nursing care", "Traditional medicine practices are identical across all cultures"], "answer": 0, "rationale": "Traditional medicine (healing based on culture, spirituality, herbs, rituals, and indigenous practices) is often used ALONGSIDE conventional medicine rather than as a replacement - this is a key testable distinction, and traditional practices vary widely across different cultures."}, {"id": 30, "type": "mc", "stem": "A nurse is assessing a client who reports using a traditional healer alongside their prescribed cancer treatment. What is the nurse's PRIORITY concern?", "options": ["Assessing for herbal remedies or practices that may interact with the prescribed chemotherapy", "Immediately discontinuing the client's relationship with the traditional healer", "Assuming the traditional healing has no impact on the medical treatment", "Reporting the client's healer to the medical board"], "answer": 0, "rationale": "The priority concern is assessing for herbal remedies or practices used by the traditional healer that could interact with prescribed chemotherapy - many herbal remedies increase bleeding risk or alter drug metabolism. This assessment should occur through respectful collaboration, not by dismissing the client's healer relationship."}, {"id": 31, "type": "mc", "stem": "Which nursing action reflects the correct approach to Ayurvedic medicine practiced by a client from India?", "options": ["Assess for herb-drug interactions and understand that Ayurveda focuses on balance of body, mind, and spirit using diet, herbs, massage, meditation, and yoga", "Dismiss the practice as unscientific and irrelevant to nursing care", "Assume the client no longer needs conventional medical treatment", "Refuse to document the client's use of Ayurvedic practices"], "answer": 0, "rationale": "Ayurveda is an ancient Indian medical system focused on balance of mind-body-spirit using diet, herbs, massage, meditation, and yoga. The nursing priority is assessing for herb-drug interactions while respecting the practice, and always documenting all complementary practices the client reports using."}, {"id": 32, "type": "mc", "stem": "A client mentions using acupuncture from a Traditional Chinese Medicine (TCM) practitioner for pain management. Which nursing assessment is the PRIORITY before the client's next scheduled anticoagulant dose?", "options": ["Assess for bleeding risk and recent acupuncture sessions", "Assess the client's understanding of Qi and Yin/Yang balance", "Discourage all future acupuncture appointments", "Assume acupuncture has no relevance to anticoagulant therapy"], "answer": 0, "rationale": "Acupuncture carries a bleeding risk, which is a priority nursing assessment for a client on anticoagulant therapy. TCM includes acupuncture, herbs, Tai Chi, and Qi Gong (but NOT homeopathy or naturopathy, which are distinct whole medical systems) - safety assessment takes priority over philosophical understanding."}, {"id": 33, "type": "mc", "stem": "Which whole medical system is correctly matched with its country/region of origin?", "options": ["Ayurveda - India; Traditional Chinese Medicine - China; Kampo - Japan", "Ayurveda - China; Traditional Chinese Medicine - India; Kampo - Europe", "Homeopathy - India; Naturopathy - China; Unani - Japan", "Kampo - India; Ayurveda - Japan; TCM - Europe"], "answer": 0, "rationale": "This is the correct, high-yield pairing: Ayurveda originated in India, Traditional Chinese Medicine (TCM) in China, and Kampo (which blends traditional and Western medicine, often used during chemotherapy) in Japan, derived from Chinese medicine."}, {"id": 34, "type": "mc", "stem": "A client asks the nurse about homeopathy, which they have been using for minor ailments. Which statement by the nurse reflects accurate information about this practice?", "options": ["'Homeopathy is based on the principle that extremely diluted substances can stimulate healing, following the concept of like cures like.'", "'Homeopathy uses only prescription-strength doses of medications.'", "'Homeopathy is identical to Traditional Chinese Medicine.'", "'Homeopathy always requires surgical intervention.'"], "answer": 0, "rationale": "Homeopathy is based on the principle 'like cures like,' using extremely diluted amounts of substances believed to stimulate healing. The nurse should monitor for disease progression if conventional care is delayed in favor of homeopathic remedies, since this is a key unexpected finding to watch for."}, {"id": 35, "type": "mc", "stem": "A client explains that their traditional healing practices include prayer, drumming, storytelling, and smudging as part of Native American healing traditions. What is the nurse's appropriate response?", "options": ["Respect these practices, including sacred objects and healing ceremonies, and involve family as desired by the client", "Explain that these practices are not part of legitimate healthcare", "Refuse to allow family involvement during these practices", "Document the practices as a psychiatric concern"], "answer": 0, "rationale": "The nurse should respect Native American healing practices including sacred objects, healing ceremonies, spiritual beliefs, and family involvement - these are legitimate cultural healing traditions that provide emotional comfort, spiritual support, and improved coping when respected appropriately."}, {"id": 36, "type": "mc", "stem": "Which of the following is an UNEXPECTED finding related to a client's use of traditional/cultural healing practices that requires provider notification?", "options": ["Herbal toxicity or bleeding related to an herbal remedy", "The client reports increased trust in the healthcare team", "The client demonstrates improved treatment adherence", "The client reports enhanced cultural satisfaction with care"], "answer": 0, "rationale": "Herbal toxicity, bleeding, delayed medical treatment, or refusal of lifesaving treatment are unexpected findings requiring provider notification. Increased trust, improved adherence, and cultural satisfaction are all expected, positive outcomes of respectfully incorporating cultural practices into care."}, {"id": 37, "type": "mc", "stem": "A nurse is caring for a client using naturopathy alongside conventional treatment. What is the CORRECT understanding of this practice's underlying philosophy?", "options": ["'The body heals itself' - naturopathy emphasizes prevention and natural healing methods including nutrition, exercise, herbs, and vitamins", "Naturopathy relies exclusively on surgical intervention", "Naturopathy is identical to conventional Western medicine", "Naturopathy always requires discontinuing all prescribed medications"], "answer": 0, "rationale": "Naturopathy's core philosophy is 'the body heals itself,' emphasizing prevention and natural healing through nutrition, exercise, herbs, vitamins, and other natural methods. The nurse should assess for supplements, herbs, and OTC medications the client may be combining with conventional treatment."}, {"id": 38, "type": "mc", "stem": "Which nursing action is the FIRST priority when a client reports engaging in ANY traditional, herbal, or cultural healing practice?", "options": ["Assess for potential interactions with medications before administering any new medications", "Immediately discontinue the traditional practice", "Document the practice with no further assessment needed", "Refer the client to a cultural anthropologist"], "answer": 0, "rationale": "The universal first priority whenever a client reports any traditional, herbal, or cultural healing practice is to assess for potential interactions before administering medications - many herbal remedies interact with prescribed medications or increase bleeding risk, regardless of which specific tradition or system is involved."}, {"id": 39, "type": "mc", "stem": "A nurse asks a new client, 'Are there any cultural or spiritual practices we should know about to help care for you?' What is the PURPOSE of asking this specific, open-ended question?", "options": ["To individualize care by identifying the client's unique cultural and spiritual needs without making assumptions", "To fulfill a mandatory legal requirement with no clinical purpose", "To determine the client's religion for billing purposes", "To decide whether the client qualifies for care"], "answer": 0, "rationale": "This open-ended question allows the nurse to individualize care based on the specific client's needs, rather than assuming beliefs based on the client's apparent ethnicity or background - culture should NEVER be assumed, and this question invites the client to share what is personally relevant to their care."}, {"id": 40, "type": "mc", "stem": "A client uses massage therapy in addition to their prescribed pain medication after surgery. What term correctly describes this approach?", "options": ["Complementary therapy - used WITH conventional medicine", "Alternative therapy - used INSTEAD OF conventional medicine", "Integrative therapy - a formal combination overseen by a single interdisciplinary plan", "Conventional medicine only"], "answer": 0, "rationale": "Complementary therapy is used WITH conventional medicine (massage plus prescribed pain medication is the classic ATI example). This differs from alternative therapy, which REPLACES conventional treatment, and integrative health, which formally combines evidence-based conventional and complementary approaches under one wellness plan."}, {"id": 41, "type": "mc", "stem": "A client with cancer chooses to use only herbal remedies instead of the recommended chemotherapy. What term describes this client's approach, and what is the nurse's PRIORITY concern?", "options": ["Alternative medicine; the priority concern is delayed or forgone lifesaving conventional treatment", "Complementary medicine; there is no cause for concern", "Integrative medicine; this is the ideal approach", "Conventional medicine; no further nursing action is needed"], "answer": 0, "rationale": "Using herbal therapy INSTEAD OF chemotherapy is alternative medicine, which carries a higher NCLEX safety concern because it can result in delayed or forgone lifesaving treatment. The nurse should assess the client's understanding and encourage continuation of prescribed evidence-based therapy while respecting their autonomy."}, {"id": 42, "type": "mc", "stem": "A client receives chemotherapy for cancer treatment while also using acupuncture to manage nausea. What term BEST describes this approach?", "options": ["Integrative health - combining evidence-based conventional medicine with complementary therapies", "Alternative medicine - replacing conventional treatment", "Folk medicine exclusively", "Conventional medicine exclusively"], "answer": 0, "rationale": "Combining chemotherapy (conventional, evidence-based medicine) with acupuncture (a complementary therapy) to improve overall wellness is the definition of integrative health - described as the 'best of both' and the most common correct ATI answer when both approaches are used together purposefully."}, {"id": 43, "type": "mc", "stem": "What is the nurse's FIRST priority action before administering a new medication to a client who is known to use complementary therapies?", "options": ["Assess what herbal supplements, vitamins, and OTC products the client is currently using", "Proceed with medication administration as scheduled with no further assessment", "Refuse to administer the medication until the client stops all complementary therapies", "Document the complementary therapy use only after the medication is given"], "answer": 0, "rationale": "This is one of the most heavily tested CIH concepts: the nurse must always assess what complementary therapies, herbal supplements, vitamins, and OTC medications the client is using BEFORE administering medications, since many supplements interact with prescription medications, particularly increasing bleeding risk or altering drug metabolism."}, {"id": 44, "type": "sata", "stem": "A nurse is assessing a client's use of complementary and integrative health (CIH) practices. Select ALL items the nurse should specifically ask about.", "options": ["Herbal supplements", "Essential oils", "Vitamins and OTC medications", "The client's insurance status", "Homeopathic remedies", "CBD products"], "answer": [0, 1, 2, 4, 5], "rationale": "The nurse should specifically ask about herbal supplements, essential oils, vitamins, OTC medications, homeopathic remedies, and CBD products, since many clients do not consider these to be 'medications' and may not report them unless specifically asked. Insurance status is unrelated to this particular safety assessment."}, {"id": 45, "type": "mc", "stem": "Which herbal supplement combination poses the GREATEST risk when a client is also taking warfarin?", "options": ["Garlic, ginger, and ginkgo, all of which increase bleeding risk", "Melatonin and valerian, which have no interaction with warfarin", "Vitamin B12, which has no bleeding risk", "Calcium supplements, which reduce bleeding risk"], "answer": 0, "rationale": "Garlic, ginger, and ginkgo (along with cranberry) all increase bleeding risk and are dangerous in combination with warfarin - remembered as the 'bleeding trio' plus cranberry. St. John's Wort is also high-risk with warfarin, but through a different mechanism (decreasing warfarin's effectiveness)."}, {"id": 46, "type": "mc", "stem": "A client taking St. John's Wort for depression is newly prescribed an SSRI antidepressant. What is the nurse's PRIORITY concern?", "options": ["Risk of serotonin syndrome from the combination of St. John's Wort and the SSRI", "Risk of hypoglycemia", "Risk of hypertension only", "No interaction exists between these substances"], "answer": 0, "rationale": "St. John's Wort combined with SSRIs (or other serotonergic medications like duloxetine) carries a significant risk of serotonin syndrome, a potentially life-threatening condition. St. John's Wort is also notable for reducing the effectiveness of many other medications, including hormonal contraceptives, digoxin, and warfarin."}, {"id": 47, "type": "mc", "stem": "A client asks the nurse whether taking 'natural' herbal supplements is automatically safe. What is the nurse's BEST response?", "options": ["'Natural does not mean safe - herbal supplements can interact with medications and cause serious side effects.'", "'Yes, natural products are always safe since they are not synthetic.'", "'Herbal supplements are regulated by the FDA the same way prescription drugs are.'", "'You do not need to tell your provider about natural supplements since they are not medications.'"], "answer": 0, "rationale": "'Natural \u2260 Safe' is one of the most important ATI safety pearls. The FDA regulates herbal supplement LABELING, not their safety or effectiveness before marketing, meaning clients must always inform every provider about their use and be assessed for interactions."}, {"id": 48, "type": "mc", "stem": "A client requests massage therapy for lower back pain. Which condition would be a CONTRAINDICATION to massage?", "options": ["A recent deep vein thrombosis (DVT)", "Chronic lower back pain without other complications", "Mild generalized muscle tension", "A history of anxiety"], "answer": 0, "rationale": "Massage is contraindicated over areas with blood clots (DVT), fractures, tumors, prostheses, or fragile bones, and in clients with severe thrombocytopenia or active bleeding, since massage could dislodge a clot or cause tissue injury. Chronic back pain, mild tension, and anxiety are all appropriate indications for massage."}, {"id": 49, "type": "mc", "stem": "A client uses guided imagery before a painful dressing change. What is the expected therapeutic benefit of this mind-body therapy?", "options": ["Pain relief through visualization and relaxation techniques", "Cure of the underlying wound infection", "Replacement of the need for any analgesic medication", "Immediate surgical wound closure"], "answer": 0, "rationale": "Guided imagery is a mind-body therapy that provides pain relief through visualization and relaxation, best taught to clients BEFORE painful procedures. It is a complementary technique used alongside, not as a replacement for, appropriate analgesic medication."}, {"id": 50, "type": "mc", "stem": "A client undergoing acupuncture for chronic pain develops a fever and redness at the needle insertion sites. How should the nurse interpret this finding?", "options": ["An unexpected finding suggesting possible infection, requiring further assessment and provider notification", "An expected, normal response to acupuncture requiring no action", "A sign that the acupuncture is working effectively", "A finding unrelated to the acupuncture treatment"], "answer": 0, "rationale": "Fever and redness at needle insertion sites are unexpected findings suggesting possible infection - acupuncture needles must be sterile, thin, and single-use, and while generally safe, bleeding, infection, and syncope are recognized potential complications requiring assessment and provider notification."}, {"id": 51, "type": "mc", "stem": "A client asks whether therapeutic use of self (presence, empathy, active listening, and compassionate communication) is considered a legitimate nursing intervention. What is the nurse's BEST response?", "options": ["'Yes, therapeutic use of self is an independent nursing intervention that promotes healing.'", "'No, only medications and procedures count as nursing interventions.'", "'Therapeutic use of self requires a provider order to implement.'", "'This is only appropriate for mental health nursing, not general nursing care.'"], "answer": 0, "rationale": "Therapeutic use of self - the intentional use of presence, empathy, active listening, and calm communication to promote healing - is considered an independent nursing intervention, meaning it does not require a provider order and can be implemented across all areas of nursing practice."}, {"id": 52, "type": "mc", "stem": "A client 2 days post-op for an ORIF of a fractured femur reports severe pain, and the next dose of pain medication is not due for one hour. What is the nurse's FIRST priority action?", "options": ["Perform a complete pain assessment before implementing any intervention", "Tell the client to simply watch TV until medication is due", "Administer the pain medication early without provider notification", "Ignore the complaint since medication timing cannot be changed"], "answer": 0, "rationale": "The first priority is always to perform a complete pain assessment (location, severity, quality) before intervening - only after this assessment should the nurse consider nonpharmacologic interventions (repositioning, guided imagery, deep breathing, massage of unaffected areas) and notify the provider if pain remains uncontrolled. Dismissing the complaint is an inappropriate, poor-quality response."}, {"id": 53, "type": "mc", "stem": "Which of the following correctly reflects the goal of Complementary & Integrative Health (CIH) as taught in nursing fundamentals?", "options": ["To restore optimal wellness across physical, mental, emotional, spiritual, social, environmental, and cultural domains - not simply to treat disease", "To completely replace conventional evidence-based medical treatment", "To focus exclusively on physical symptoms with no attention to emotional or spiritual wellbeing", "To be used only by clients who reject conventional medicine"], "answer": 0, "rationale": "CIH's overarching goal is to restore optimal WELLNESS (not simply treat disease) across multiple domains: physical, mental, emotional, spiritual, social, environmental, and cultural. It is meant to complement, not replace, conventional evidence-based treatment."}, {"id": 54, "type": "mc", "stem": "Which client is at HIGHEST risk for adverse effects from complementary and integrative therapies, particularly herbal supplements?", "options": ["An older adult on multiple prescription medications (polypharmacy) with kidney disease", "A healthy young adult with no chronic conditions or medications", "A client who takes no prescription medications", "A client with no known drug allergies"], "answer": 0, "rationale": "Older adults, clients with polypharmacy, liver disease, kidney disease, pregnant clients, and children are identified as higher-risk groups for adverse effects from CIH therapies - the combination of multiple medications and impaired organ function significantly increases the risk of dangerous interactions and toxicity."}, {"id": 55, "type": "mc", "stem": "A client taking cyclosporine after an organ transplant reports drinking chamomile tea regularly for relaxation. What is the nurse's PRIORITY action?", "options": ["Notify the provider of a potential drug interaction between chamomile and cyclosporine", "Encourage the client to increase their chamomile tea intake", "Assume this interaction is not clinically significant", "Discontinue the client's cyclosporine without provider input"], "answer": 0, "rationale": "Chamomile has a recognized drug interaction with cyclosporine, and the nurse should notify the provider of this combination. Herbal products can interact with anticoagulants, antihypertensives, diabetes medications, sedatives, chemotherapy, and immunosuppressants like cyclosporine - the provider, not the nurse, determines whether to adjust the client's regimen."}, {"id": 56, "type": "mc", "stem": "A nurse is applying the ATI/NCLEX priority pyramid for complementary therapies. What is the CORRECT first step before implementing any complementary therapy?", "options": ["Assess symptoms, current medications, herb use, beliefs, and client goals", "Immediately implement the requested complementary therapy", "Evaluate effectiveness of the therapy", "Determine safety and interactions only after implementation"], "answer": 0, "rationale": "The ATI priority pyramid for CIH is: FIRST assess (symptoms, medications, herbs, beliefs, goals), SECOND determine safety/interactions/contraindications/allergies, THIRD implement evidence-based complementary therapies, FOURTH evaluate effectiveness. Determining safety must occur BEFORE implementation, never after."}, {"id": 57, "type": "mc", "stem": "Which statement reflects APPROPRIATE client education regarding complementary and integrative therapies?", "options": ["'Continue your prescribed medications unless your provider specifically instructs you to stop.'", "'You can stop your prescribed medications once you start herbal supplements.'", "'You do not need to tell every provider about the supplements you take.'", "'All natural products are safe regardless of your other medications.'"], "answer": 0, "rationale": "Appropriate client education emphasizes continuing prescribed medications unless specifically directed otherwise by the provider, informing EVERY healthcare provider about supplement use, and understanding that natural products are not automatically safe - complementary therapies should enhance, not replace, prescribed lifesaving treatment."}, {"id": 58, "type": "mc", "stem": "A nurse is completing a preoperative assessment. Which finding requires IMMEDIATE notification of the surgeon and anesthesia provider?", "options": ["A positive family history of malignant hyperthermia", "Mild preoperative anxiety", "Questions about the surgical procedure", "A signed informed consent form"], "answer": 0, "rationale": "A positive family history of malignant hyperthermia is a first-priority NCLEX favorite requiring immediate notification of the anesthesia provider before surgery, since this is a life-threatening hypermetabolic reaction to certain anesthetic agents. Mild anxiety, questions about surgery, and a signed consent are all expected preoperative findings."}, {"id": 59, "type": "mc", "stem": "Which statement about informed consent is CORRECT regarding the nurse's role?", "options": ["The nurse witnesses the client's signature and verifies understanding, while the provider explains the procedure, risks, benefits, and alternatives", "The nurse explains the surgical risks and obtains consent independently", "The nurse can obtain consent on behalf of the provider if too busy", "The nurse's signature is not required for informed consent"], "answer": 0, "rationale": "This is a classic NCLEX distinction: the PROVIDER/surgeon explains the procedure, risks, benefits, and alternatives and obtains consent, while the NURSE witnesses the signature, verifies competency and voluntariness, confirms understanding, and notifies the provider if the client has questions - the nurse does NOT explain surgical risks or obtain consent independently."}, {"id": 60, "type": "mc", "stem": "A preoperative nurse discovers that a client's informed consent form is unsigned just before the scheduled surgery time. What is the nurse's PRIORITY action?", "options": ["Stop the process and obtain the signed consent before the client goes to surgery", "Send the client to surgery anyway since the procedure was already scheduled", "Sign the consent form on the client's behalf to save time", "Proceed with sedation and obtain consent afterward"], "answer": 0, "rationale": "Missing consent requires the nurse to stop the process and ensure consent is obtained BEFORE the client proceeds to surgery - this is a legal requirement and a listed unexpected/priority finding. Sending the client to surgery, forging consent, or obtaining it after sedation are all unsafe and illegal actions."}, {"id": 61, "type": "mc", "stem": "Who is LEGALLY authorized to provide informed consent for an unemancipated minor's surgery?", "options": ["A legal guardian or parent", "The unemancipated minor client themselves", "Any adult family member present", "The nurse caring for the client"], "answer": 0, "rationale": "A legal guardian (typically a parent) provides consent for an unemancipated minor, since minors generally cannot consent for themselves unless legally emancipated or specific exceptions apply. A competent adult and a legal guardian can consent; a young child, an unemancipated minor (without exception), and a nurse cannot."}, {"id": 62, "type": "mc", "stem": "A preoperative client reports taking garlic, ginger, and ginkgo supplements daily. What is the nurse's PRIORITY concern?", "options": ["Increased bleeding risk during and after surgery", "Increased risk of postoperative infection only", "No relevant surgical concern", "Increased risk of postoperative constipation"], "answer": 0, "rationale": "Garlic, ginger, and ginkgo are all high-yield ATI herbal supplements associated with increased bleeding risk - this is one of the most frequently tested preoperative safety concepts, and the nurse should report this finding so the provider can determine whether these should be held before surgery."}, {"id": 63, "type": "mc", "stem": "Which preoperative laboratory or diagnostic test is specifically ordered to assess bleeding risk before surgery?", "options": ["PT/INR/PTT", "HbA1c", "Chest X-ray", "Pulmonary function tests"], "answer": 0, "rationale": "PT/INR/PTT specifically assesses bleeding/coagulation risk before surgery. HbA1c assesses diabetes control, chest X-ray assesses pulmonary status, and pulmonary function tests assess for COPD/asthma - each preoperative test serves a distinct, testable purpose."}, {"id": 64, "type": "mc", "stem": "A preoperative client with a history of poorly controlled asthma is scheduled for surgery. Which nursing assessment is the PRIORITY?", "options": ["Assess lung sounds and respiratory status, since asthma increases the risk of intraoperative bronchospasm", "Assess only the surgical site", "Assess for malignant hyperthermia risk exclusively", "No additional assessment is needed beyond standard preoperative care"], "answer": 0, "rationale": "Asthma increases the surgical risk of bronchospasm, so assessing lung sounds and respiratory status is the priority - the client may require a bronchodilator before surgery, and this finding must be communicated to the anesthesia team."}, {"id": 65, "type": "mc", "stem": "A nurse discovers a client has loose teeth during the preoperative head and neck assessment. What is the PRIORITY nursing action?", "options": ["Notify the anesthesia provider before intubation", "Document the finding with no further action", "Remove the loose teeth manually before surgery", "Delay surgery indefinitely"], "answer": 0, "rationale": "Loose or broken teeth create a risk of dental injury or airway obstruction during intubation, so the priority is notifying the anesthesia provider BEFORE intubation occurs - this is a frequently tested preoperative priority scenario."}, {"id": 66, "type": "sata", "stem": "A nurse is completing preoperative teaching for a client scheduled for major abdominal surgery. Select ALL appropriate teaching points to prevent postoperative complications.", "options": ["Coughing and deep breathing exercises", "Use of the incentive spirometer", "Leg exercises and early ambulation", "Splinting the incision when coughing", "Avoiding all movement for the first week after surgery", "Pain management expectations"], "answer": [0, 1, 2, 3, 5], "rationale": "Appropriate preoperative teaching to prevent complications includes coughing/deep breathing (prevents atelectasis/pneumonia), incentive spirometer use, leg exercises/early ambulation (prevents DVT), incision splinting (prevents dehiscence and reduces pain), and pain management expectations. Avoiding all movement is incorrect and actually increases the risk of DVT, pneumonia, and constipation - early ambulation is the best prevention strategy."}, {"id": 67, "type": "mc", "stem": "A preoperative client asks the nurse detailed questions about the specific risks of their upcoming surgery. What is the nurse's appropriate response?", "options": ["Notify the surgeon/provider to discuss the risks directly with the client", "Answer the risk questions directly using personal clinical knowledge", "Tell the client not to worry about the risks", "Refuse to acknowledge the client's question"], "answer": 0, "rationale": "Explaining surgical risks is the provider's/surgeon's responsibility, not the nurse's. When a client has questions about surgical risks, the nurse should notify the surgeon/provider to address these questions directly, ensuring the client receives accurate, complete information for truly informed consent."}, {"id": 68, "type": "mc", "stem": "Which preoperative vital sign finding would the nurse identify as requiring provider notification BEFORE surgery?", "options": ["Blood pressure of 190/108 mmHg", "Heart rate of 78/min", "Temperature of 98.4\u00b0F (36.9\u00b0C)", "Respiratory rate of 16/min"], "answer": 0, "rationale": "A significantly elevated blood pressure (190/108 mmHg) is an unexpected preoperative finding requiring notification before surgery, as uncontrolled hypertension increases surgical and anesthesia risk. The other vital signs listed are within normal, expected preoperative ranges."}, {"id": 69, "type": "mc", "stem": "A preoperative client is a current smoker. Which nursing education point is MOST important regarding smoking's effect on surgical outcomes?", "options": ["Smoking increases the risk of myocardial infarction, blood clots, and delayed wound healing", "Smoking has no significant effect on surgical risk", "Smoking only affects respiratory function, not wound healing", "Smoking cessation should only be discussed after surgery"], "answer": 0, "rationale": "Smoking significantly increases the risk of MI, blood clots, delayed wound healing, and respiratory complications - the nurse should encourage smoking cessation as early as possible before surgery, as this is one of the most heavily tested preoperative risk factors on ATI/NCLEX."}, {"id": 70, "type": "mc", "stem": "A client scheduled for surgery has a known latex allergy. Which nursing action is the PRIORITY?", "options": ["Apply a latex allergy identification band and implement latex precautions throughout the perioperative period", "Document the allergy with no further action required", "Proceed with standard equipment since the reaction may not occur", "Notify only the postoperative nursing team, not the surgical team"], "answer": 0, "rationale": "For a known latex allergy, the priority is applying an allergy identification band and implementing latex precautions - this information must be communicated to the ENTIRE surgical team (preoperative, intraoperative, and postoperative), not just one phase of care, to prevent a potentially severe allergic reaction."}, {"id": 71, "type": "mc", "stem": "During a surgical time-out, a team member expresses uncertainty about the correct surgical site. What is the appropriate action for the ENTIRE surgical team?", "options": ["STOP the procedure until the discrepancy is resolved", "Proceed with the surgery since the surgeon has already prepped the site", "Only the surgeon needs to address the concern; other team members should remain silent", "Continue and address the concern after the incision is made"], "answer": 0, "rationale": "If ANYONE on the surgical team identifies a concern during the time-out, the entire team must STOP until the issue is resolved. The time-out is designed so that everyone in the room participates and any team member can halt the process - this is a core Universal Protocol/Joint Commission safety requirement."}, {"id": 72, "type": "mc", "stem": "What is the PRIMARY purpose of the Universal Protocol established by The Joint Commission?", "options": ["To prevent wrong-patient, wrong-procedure, and wrong-site surgery", "To determine surgical billing codes", "To assign operating room staff schedules", "To calculate anesthesia dosages"], "answer": 0, "rationale": "The Universal Protocol's primary purpose is preventing wrong patient, wrong procedure, and wrong surgical site errors through verification of patient identity, informed consent, procedure, surgical site marking, and a mandatory time-out before incision."}, {"id": 73, "type": "mc", "stem": "When does the surgical time-out occur, according to the Universal Protocol?", "options": ["Immediately before incision, and again before each additional procedure if applicable", "Only after the surgery is completed", "Only during the preoperative holding area", "Time-out is optional and not required for every surgery"], "answer": 0, "rationale": "The time-out occurs immediately before incision, before each additional procedure during the same surgery if applicable, and at completion if needed - it is a mandatory safety step for every surgical procedure, not an optional one."}, {"id": 74, "type": "mc", "stem": "Which member of the surgical team is correctly described as NOT sterile and functions as the client's advocate?", "options": ["The circulating nurse", "The scrub tech (CST)", "The surgeon", "The assistant surgeon"], "answer": 0, "rationale": "The circulating nurse is NOT sterile, moves freely around the OR, and serves as the client's advocate, handling documentation, safety, positioning, and coordination. The scrub tech (CST) IS sterile and maintains the sterile field, passing instruments to the surgical team."}, {"id": 75, "type": "mc", "stem": "A scrub tech notices their glove has a small tear during a procedure. What is the CORRECT nursing/surgical team response?", "options": ["Consider the field contaminated and replace the glove/item immediately", "Continue the procedure since the tear is minor", "Wait until the end of the procedure to address the tear", "Only replace the glove if visible blood is present"], "answer": 0, "rationale": "A torn glove, wet drape, or any situation where sterility is QUESTIONED should always be treated as contaminated - the sterile item must be replaced immediately. This is a core sterile technique principle: 'if sterility is questioned, it is contaminated.'"}, {"id": 76, "type": "mc", "stem": "Which finding indicates a BREAK in sterile technique during surgery?", "options": ["A wet sterile drape (strike-through contamination)", "Personnel facing the sterile field", "Sterile items kept at waist level or above", "Sterile-to-sterile contact only"], "answer": 0, "rationale": "A wet sterile drape represents strike-through contamination and is considered a break in sterile technique requiring immediate replacement. Facing the sterile field, keeping items at waist level or above, and maintaining sterile-to-sterile contact are all CORRECT sterile technique practices."}, {"id": 77, "type": "mc", "stem": "A client is receiving general anesthesia for a major surgical procedure. Which body systems does general anesthesia SPECIFICALLY suppress, requiring continuous monitoring?", "options": ["Both the respiratory and cardiovascular systems", "Only the gastrointestinal system", "Only the musculoskeletal system", "Only the integumentary system"], "answer": 0, "rationale": "General anesthesia suppresses BOTH the respiratory and cardiovascular systems, requiring continuous ECG, pulse oximetry, blood pressure, ventilation, and temperature monitoring throughout the procedure - maintaining the airway is the first priority during general anesthesia."}, {"id": 78, "type": "mc", "stem": "A client receiving local anesthesia (lidocaine) for a minor procedure reports a metallic taste and ringing in the ears. What does the nurse recognize this as?", "options": ["Signs of local anesthetic toxicity requiring immediate reporting", "An expected, harmless finding requiring no action", "A sign the anesthesia is working effectively", "An unrelated finding requiring no further monitoring"], "answer": 0, "rationale": "Metallic taste and tinnitus (ringing in the ears) are classic early signs of local anesthetic toxicity, which can progress to circumoral numbness, tachycardia, tremors, seizures, and coma if not addressed - this combination must be reported immediately."}, {"id": 79, "type": "mc", "stem": "A client receiving spinal anesthesia develops sudden hypotension shortly after the block is administered. How should the nurse interpret this finding?", "options": ["An expected, common complication of spinal anesthesia requiring close BP monitoring", "An unexpected, rare finding requiring immediate cardiac arrest response", "A sign the anesthesia has failed and needs to be re-administered", "A finding unrelated to the spinal anesthesia"], "answer": 0, "rationale": "Hypotension is a common, expected finding after spinal anesthesia due to sympathetic blockade causing vasodilation. The nurse should monitor blood pressure closely and intervene as needed, but this does not typically represent a rare emergency requiring a cardiac arrest response."}, {"id": 80, "type": "mc", "stem": "A client undergoing a colonoscopy under moderate (conscious) sedation should be expected to exhibit which finding?", "options": ["Drowsy but easily aroused, able to follow commands and breathe independently", "Complete unconsciousness with no response to any stimuli", "Total numbness of the entire body with no sedation", "Full alertness identical to baseline with no sedation effect"], "answer": 0, "rationale": "Moderate (conscious) sedation, commonly used for colonoscopy, cataract removal, dental procedures, and wound repair, produces a client who is drowsy but easily aroused, follows commands, answers questions, and breathes independently - this differs from general anesthesia's complete unconsciousness."}, {"id": 81, "type": "mc", "stem": "Which nursing responsibility belongs to the circulating nurse DURING surgery?", "options": ["Verifying consent, positioning the client, assisting anesthesia, and confirming instrument/sponge counts with the scrub tech", "Maintaining the sterile field and passing instruments directly to the surgeon", "Performing the surgical incision", "Administering general anesthesia"], "answer": 0, "rationale": "The circulating nurse verifies consent and allergies, positions the client, assists anesthesia during induction, documents intraoperative events, labels specimens, and confirms instrument/sponge/sharps counts with the scrub tech - all while remaining NON-sterile. Maintaining the sterile field and passing instruments is the scrub tech's role."}, {"id": 82, "type": "mc", "stem": "A client is admitted to the PACU following general anesthesia. What is the nurse's FIRST priority assessment?", "options": ["Airway and respiratory status", "Pain level", "Surgical dressing appearance", "Urine output"], "answer": 0, "rationale": "Airway is always the first priority in the PACU, following the classic ABC framework (Airway \u2192 Breathing \u2192 Circulation). While pain, dressing, and urine output are all important postoperative assessments, none takes precedence over ensuring a patent airway and adequate respiratory status."}, {"id": 83, "type": "mc", "stem": "A postoperative client in the PACU develops stridor. What does the nurse recognize this finding as indicating?", "options": ["Possible airway obstruction, requiring immediate intervention", "A normal finding after general anesthesia", "A sign of adequate pain control", "An expected finding requiring no action"], "answer": 0, "rationale": "Stridor in the postoperative period indicates possible airway obstruction and is a red-flag, unexpected finding requiring immediate assessment and intervention - this is a classic 'notify provider immediately' postoperative scenario."}, {"id": 84, "type": "mc", "stem": "A postoperative client's abdomen becomes rigid and the client reports sudden, severe pain. What complication does the nurse suspect?", "options": ["Internal bleeding", "Expected surgical discomfort requiring only routine pain medication", "Normal postoperative bloating", "Constipation requiring a laxative only"], "answer": 0, "rationale": "A rigid abdomen with sudden severe pain is a red-flag finding for internal bleeding or another acute surgical complication (such as perforation) - this requires immediate vital sign assessment and provider notification, not routine pain management alone."}, {"id": 85, "type": "mc", "stem": "A postoperative client develops new calf pain, warmth, and swelling. What is the nurse's PRIORITY action?", "options": ["Avoid massaging the leg and notify the provider immediately to evaluate for DVT", "Massage the leg to relieve the discomfort", "Apply a heating pad and elevate the leg without further assessment", "Encourage immediate vigorous ambulation"], "answer": 0, "rationale": "Calf pain, warmth, and swelling are classic signs of DVT. The nurse must NEVER massage the affected leg (risk of dislodging a clot and causing pulmonary embolism) and should notify the provider immediately for further evaluation and treatment."}, {"id": 86, "type": "mc", "stem": "A postoperative client suddenly develops chest pain and dyspnea. What complication does the nurse suspect, and what is the PRIORITY action?", "options": ["Pulmonary embolism; activate rapid response and administer oxygen", "Normal postoperative anxiety; reassure the client and continue routine care", "Simple muscle strain from surgical positioning; apply a heating pad", "Constipation; encourage ambulation only"], "answer": 0, "rationale": "Sudden chest pain and dyspnea in a postoperative client are classic signs of pulmonary embolism, a life-threatening emergency requiring immediate rapid response activation, oxygen administration, and continuous monitoring - this should never be dismissed as anxiety or minor discomfort."}, {"id": 87, "type": "mc", "stem": "Which postoperative intervention is identified as the SINGLE BEST way to prevent DVT, pneumonia, ileus, and constipation simultaneously?", "options": ["Early ambulation", "Strict bed rest for the first 48 hours", "Withholding all oral intake", "Continuous urinary catheterization"], "answer": 0, "rationale": "Early ambulation is specifically identified as the best overall prevention strategy, reducing the risk of DVT, pneumonia, paralytic ileus, AND constipation simultaneously - a single, powerful nursing intervention that is heavily emphasized in postoperative teaching."}, {"id": 88, "type": "mc", "stem": "An older adult client becomes acutely confused and agitated on postoperative day 1, with fluctuating levels of consciousness. What is the nurse's PRIORITY action?", "options": ["Assess airway, oxygenation, and other reversible causes of confusion", "Restrain the client immediately without further assessment", "Assume this is permanent dementia requiring no intervention", "Administer a sedative without assessing the underlying cause"], "answer": 0, "rationale": "This presentation describes postoperative delirium (older age, hours-to-days onset, fluctuating LOC), for which hypoxia is a common REVERSIBLE cause. The priority is assessing airway, oxygenation, and other reversible causes (pain, medications, infection) BEFORE assuming a permanent cognitive change or reaching for chemical/physical restraints."}, {"id": 89, "type": "mc", "stem": "How does postoperative delirium differ from postoperative cognitive dysfunction (POCD) in terms of onset and duration?", "options": ["Delirium has an onset of hours to days and is typically temporary, while POCD has an onset of days to weeks and can last weeks to months (sometimes permanently)", "Delirium and POCD have identical onset and duration patterns", "POCD always resolves within hours, while delirium is permanent", "Neither condition is associated with a specific onset pattern"], "answer": 0, "rationale": "This is a key testable distinction: postoperative delirium has a rapid onset (hours to days) and is temporary, associated with older age, pain, and medications. POCD has a slower onset (days to weeks) and can persist for weeks to months or become permanent, associated with conditions like Alzheimer's, stroke, or Parkinson's disease."}, {"id": 90, "type": "mc", "stem": "A postoperative client has absent bowel sounds and abdominal distention on postoperative day 2. What complication does the nurse suspect?", "options": ["Paralytic ileus", "Expected, normal postoperative finding requiring no action", "Active GI bleeding requiring immediate transfusion", "A urinary tract infection"], "answer": 0, "rationale": "Absent bowel sounds with abdominal distention suggest paralytic ileus, a common postoperative complication of decreased bowel motility - the nurse should anticipate NPO status and possible NG tube placement if ordered, and this is an unexpected finding requiring further evaluation, not routine care."}, {"id": 91, "type": "mc", "stem": "A postoperative client's surgical dressing shows increasing serosanguinous drainage along with tachycardia and hypotension. What complication does the nurse suspect, and what is the PRIORITY action?", "options": ["Hemorrhage; notify the surgeon, reinforce the dressing, and monitor vital signs closely", "Normal wound healing; no action needed", "Infection requiring only a wound culture", "Dehiscence requiring only a sterile dressing with no further action"], "answer": 0, "rationale": "Increasing drainage combined with tachycardia and hypotension together indicate hemorrhage, a surgical emergency. The priority actions are notifying the surgeon, reinforcing (not removing) the dressing, and closely monitoring vital signs for further signs of shock."}, {"id": 92, "type": "comparison", "stem": "Comparison: Complementary vs. Alternative vs. Integrative Therapy", "table": {"headers": ["Type", "Relationship to Conventional Medicine", "Example", "ATI Safety Level"], "rows": [["Complementary", "Used WITH conventional medicine", "Massage + pain medication", "Generally safe"], ["Alternative", "Used INSTEAD OF conventional medicine", "Herbal remedy instead of insulin", "Higher safety concern"], ["Integrative", "Combines both evidence-based approaches", "Chemotherapy + acupuncture", "Safe, evidence-based combination"]]}, "question_after_tabs": "A client with type 1 diabetes decides to stop taking prescribed insulin and use only an herbal remedy recommended by a friend. Based on the comparison chart, how should the nurse classify this approach, and what is the PRIORITY concern?", "options": ["Alternative medicine; the priority concern is a life-threatening delay in necessary insulin therapy", "Complementary medicine; no significant concern exists", "Integrative medicine; this is the ideal, safest approach", "Conventional medicine; no further assessment is needed"], "answer": 0, "rationale": "Replacing prescribed insulin entirely with an herbal remedy is alternative medicine - using a therapy INSTEAD OF conventional treatment - which carries the highest ATI/NCLEX safety concern, especially for a life-sustaining medication like insulin in type 1 diabetes. The nurse should assess the client's understanding and strongly encourage continuation of insulin therapy while respecting their right to make informed decisions."}, {"id": 93, "type": "comparison", "stem": "Comparison: Postoperative Delirium vs. Postoperative Cognitive Dysfunction (POCD)", "table": {"headers": ["Feature", "Postoperative Delirium", "POCD"], "rows": [["Onset", "Hours to days", "Days to weeks"], ["Duration", "Temporary", "Weeks to months, sometimes permanent"], ["Risk factors", "Older age, pain, medications", "Alzheimer's, stroke, Parkinson disease"], ["Manifestations", "Confusion, agitation, fluctuating LOC", "Memory loss, impaired concentration"], ["First priority", "Assess airway, oxygenation, causes of confusion", "Baseline neurologic comparison"]]}, "question_after_tabs": "An 78-year-old client becomes acutely agitated and confused 8 hours after surgery, with LOC that fluctuates throughout the shift. Based on the comparison chart, what is this MOST consistent with, and what should the nurse assess FIRST?", "options": ["Postoperative delirium; assess airway, oxygenation, and other reversible causes", "POCD; obtain a baseline neurologic comparison from weeks ago", "Normal aging; no assessment needed", "Dementia; no intervention is warranted"], "answer": 0, "rationale": "Rapid onset (hours), fluctuating LOC, and older age are the classic pattern of postoperative delirium, NOT POCD (which has a slower onset of days to weeks). The priority is assessing for reversible causes - especially hypoxia, a common and correctable cause of postoperative confusion - rather than assuming this is a permanent or untreatable change."}, {"id": 94, "type": "tab", "stem": "A nurse reviews the chart of a client scheduled for a total knee replacement in 2 hours.", "tabs": [{"label": "Vitals", "content": "Temp 98.6F | HR 84 | RR 16 | BP 148/92 | SpO2 98% RA"}, {"label": "Nurse Notes", "content": "Client reports taking ginkgo biloba daily for memory and drinks 2-3 alcoholic beverages nightly. Client has not disclosed this to the surgeon previously. Consent form is signed."}, {"label": "Medication List", "content": "Metformin, lisinopril, ginkgo biloba (self-reported, not on the official med list), daily multivitamin"}, {"label": "Preoperative Checklist", "content": "NPO since midnight - confirmed. Jewelry removed - confirmed. Allergy band applied - confirmed. Surgical site marked - confirmed."}], "question_after_tabs": "Based on this data, what is the nurse's PRIORITY action before this client goes to surgery?", "options": ["Notify the provider of the previously undisclosed ginkgo biloba use and alcohol intake due to bleeding and withdrawal risk", "Proceed to surgery since the checklist is complete and consent is signed", "Remove the client from the surgical schedule permanently", "Administer the metformin and lisinopril immediately with no further action"], "answer": 0, "rationale": "Although the preoperative checklist appears complete, the newly disclosed ginkgo biloba use (bleeding risk) and regular alcohol intake (withdrawal risk, increased bleeding/infection risk) are critical safety findings that must be communicated to the provider and anesthesia team before proceeding - a completed checklist does not override newly identified risk factors that could affect anesthesia and surgical safety."}, {"id": 95, "type": "bowtie", "stem": "A 72-year-old client from a culture with strong traditional healing beliefs is admitted for a scheduled surgery. The client tells the nurse they have been drinking an herbal tea prepared by a traditional healer for the past month and asks if they can continue this during their hospital stay. The client's family wants to be present for all medical discussions and translate for the client, who has limited English proficiency.", "condition_options": ["A situation requiring cultural assessment, herbal safety assessment, and use of a certified medical interpreter", "A situation requiring the nurse to prohibit all traditional practices immediately", "A situation with no clinical relevance requiring no nursing action", "A situation requiring immediate discharge from the surgical schedule"], "condition_answer": 0, "action_options": ["Assess the herbal tea for potential interactions with anesthesia or postoperative medications", "Obtain a certified medical interpreter for important medical communication", "Automatically allow the family to interpret complex medical/consent information instead of a certified interpreter", "Respect the client's cultural preference to include family in discussions, per the client's wishes", "Dismiss the client's use of the herbal tea as unimportant"], "action_answer": [0, 1, 3], "parameter_options": ["Herbal supplement content and potential bleeding/interaction risk", "Client's actual wishes regarding family involvement", "Language needs and interpreter requirements", "The family's personal opinion about the surgery", "The traditional healer's professional license"], "parameter_answer": [0, 1, 2], "rationale": "This scenario integrates cultural competence, traditional practices, and preoperative safety. The nurse should assess the herbal tea for interactions (many herbal remedies increase bleeding risk and are relevant before surgery), obtain a certified medical interpreter for complex medical communication rather than relying on family members, and include family in discussions according to the CLIENT's own wishes - not automatically defer to the family's preference to interpret over a certified interpreter. Key parameters to assess are the herbal content/interaction risk, the client's own preferences for family involvement, and appropriate interpreter needs - respecting culture while maintaining clinical safety."}, {"id": 96, "type": "mc", "stem": "A client scheduled for surgery reports using St. John's Wort for depression and is also taking hormonal contraceptives and a prescribed anticoagulant. Which of the following is the nurse's PRIORITY concern?", "options": ["St. John's Wort may reduce the effectiveness of both the hormonal contraceptive and interact with the anticoagulant, requiring provider notification before surgery", "St. John's Wort has no relevant interactions with either medication", "St. John's Wort will enhance the effectiveness of the anticoagulant safely", "This combination requires no additional preoperative assessment"], "answer": 0, "rationale": "St. John's Wort is associated with numerous significant drug interactions, including reduced effectiveness of hormonal contraceptives and interactions with anticoagulants/many other medications - this combination requires provider notification before surgery given the complexity and safety implications of the interactions."}, {"id": 97, "type": "mc", "stem": "A nurse is caring for a client from a cultural background different from their own who is scheduled for major surgery. The client seems hesitant to sign the consent form. Applying BOTH cultural competence AND preoperative priority principles, what is the nurse's BEST first action?", "options": ["Assess the client's specific concerns and cultural beliefs regarding the surgery before proceeding with consent", "Assume the client does not want the surgery and cancel it", "Have a family member sign the consent form instead", "Proceed with the consent process without further discussion"], "answer": 0, "rationale": "This integrates two flagged priorities: cultural competence requires the nurse to assess beliefs and preferences (not assume), while preoperative safety requires valid, voluntary informed consent from the competent client themselves. Assessing the client's specific concerns addresses both principles simultaneously, rather than making assumptions or allowing family override without the client's involvement."}, {"id": 98, "type": "mc", "stem": "A postoperative client from a culture that values modesty and privacy asks the nurse to minimize exposure during dressing changes and prefers a same-gender caregiver when possible. How should the nurse respond?", "options": ["Accommodate these preferences whenever feasible, reflecting both cultural competence and holistic, patient-centered postoperative care", "Explain that modesty preferences cannot be accommodated in a hospital setting", "Ignore the request and proceed with standard care regardless of preference", "Delay all postoperative care until the request can be fully investigated"], "answer": 0, "rationale": "Accommodating a client's modesty and privacy preferences whenever feasible reflects both culturally competent care (respecting individual beliefs and preferences) and standard postoperative nursing priorities (privacy, dignity, patient-centered care) - these principles work together rather than in conflict."}, {"id": 99, "type": "mc", "stem": "A client recovering from surgery requests to use guided imagery and deep breathing instead of receiving additional opioid pain medication for mild breakthrough pain. What is the nurse's appropriate response?", "options": ["Support this evidence-based complementary approach as an adjunct to the prescribed pain management plan", "Refuse the request and insist on opioid administration only", "Tell the client complementary therapies have no role in postoperative pain control", "Discontinue the client's prescribed pain medication order entirely"], "answer": 0, "rationale": "Guided imagery and deep breathing are evidence-based mind-body therapies appropriate for postoperative pain management, particularly for mild breakthrough pain - this reflects integrative, patient-centered care that supports the client's preference while keeping the prescribed pain management plan available if needed, rather than an all-or-nothing approach."}, {"id": 100, "type": "mc", "stem": "A nurse caring for a postoperative client from a vulnerable population (limited English proficiency, no health insurance) is planning discharge teaching. Which combination of nursing actions BEST addresses both health disparity concerns AND standard postoperative safety teaching?", "options": ["Use a certified medical interpreter, apply the Teach-Back method for wound care and complication warning signs, and connect the client with financial/social work resources for follow-up care", "Provide only written discharge instructions in English", "Skip discharge teaching since the appointment can be rescheduled later", "Assume the client's family will handle all follow-up care and medication needs"], "answer": 0, "rationale": "This integrates health disparity principles (certified interpreter for language barriers, social work referral for insurance/financial barriers) with postoperative safety priorities (Teach-Back to confirm understanding of wound care and complications) - addressing both the client's social barriers and their clinical safety needs comprehensively, rather than defaulting to assumptions or incomplete teaching."}]
+</script>
+<script>
+const QUESTIONS = JSON.parse(document.getElementById('qdata').textContent);
+const TOTAL = QUESTIONS.length;
+
+// state: { [id]: { selected: [...], submitted: bool, correct: bool } }
+let state = {};
+let currentIndex = 0;
+let activeTabIndexByQ = {}; // for ehr tab questions
+
+const STORAGE_KEY = 'week8_culture_perioperative_progress_v1';
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = parsed.state || {};
+      currentIndex = parsed.currentIndex || 0;
+    }
+  }catch(e){ state = {}; currentIndex = 0; }
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({state, currentIndex}));
+  }catch(e){}
+}
+function resetExam(){
+  if(confirm('This will erase all saved answers. Continue?')){
+    localStorage.removeItem(STORAGE_KEY);
+    state = {}; currentIndex = 0;
+    updateScoreBadge();
+    alert('Progress reset.');
+  }
+}
+function restartExam(){
+  localStorage.removeItem(STORAGE_KEY);
+  state = {}; currentIndex = 0;
+  document.getElementById('summaryScreen').style.display='none';
+  document.getElementById('startScreen').style.display='block';
+  updateScoreBadge();
+}
+
+function startExam(){
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('examScreen').style.display='block';
+  renderNavGrid();
+  renderQuestion(currentIndex);
+}
+
+function updateScoreBadge(){
+  const answered = Object.values(state).filter(s=>s.submitted);
+  const correct = answered.filter(s=>s.correct).length;
+  document.getElementById('scoreBadge').textContent = `Score: ${correct} / ${answered.length}`;
+}
+
+function arraysEqualAsSets(a,b){
+  if(a.length!==b.length) return false;
+  const sa = [...a].sort(); const sb=[...b].sort();
+  return sa.every((v,i)=>v===sb[i]);
+}
+
+function gradeQuestion(q, selected){
+  if(q.type==='mc' || q.type==='comparison'){
+    return selected.length===1 && selected[0]===q.answer;
+  }
+  if(q.type==='sata'){
+    return arraysEqualAsSets(selected, q.answer);
+  }
+  if(q.type==='tab'){
+    if(q.type_override==='tab_sata'){
+      return arraysEqualAsSets(selected, q.answer);
+    }
+    return selected.length===1 && selected[0]===q.answer;
+  }
+  if(q.type==='bowtie'){
+    const cOk = selected.condition!==undefined && selected.condition===q.condition_answer;
+    const aOk = arraysEqualAsSets(selected.action||[], q.action_answer);
+    const pOk = arraysEqualAsSets(selected.parameter||[], q.parameter_answer);
+    return cOk && aOk && pOk;
+  }
+  return false;
+}
+
+function typeLabel(q){
+  const map = {mc:'Multiple Choice', sata:'Select All That Apply', tab:'EHR Chart Review',
+               comparison:'Comparison Chart', bowtie:'Bowtie'};
+  return map[q.type] || q.type;
+}
+
+function renderNavGrid(){
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML='';
+  QUESTIONS.forEach((q, i)=>{
+    const cell = document.createElement('div');
+    const s = state[q.id];
+    let cls = 'navcell';
+    if(s && s.submitted){ cls += s.correct ? ' correct' : ' incorrect'; }
+    if(i===currentIndex) cls += ' current';
+    cell.className = cls;
+    cell.textContent = i+1;
+    cell.onclick = ()=>{ currentIndex = i; renderQuestion(i); saveProgress(); };
+    grid.appendChild(cell);
+  });
+}
+
+function renderQuestion(i){
+  currentIndex = i;
+  const q = QUESTIONS[i];
+  const card = document.getElementById('qCard');
+  const s = state[q.id] || {selected:null, submitted:false, correct:false};
+  if(!activeTabIndexByQ[q.id]) activeTabIndexByQ[q.id]=0;
+
+  let html = `<span class="qtype-tag ${q.type}">${typeLabel(q)} · Item ${i+1}/${TOTAL}</span>`;
+  html += `<div class="stem">${q.stem}</div>`;
+
+  // EHR Tabs
+  if(q.type==='tab'){
+    html += `<div class="ehr-tabs"><div class="ehr-tab-buttons">`;
+    q.tabs.forEach((t,ti)=>{
+      html += `<button class="ehr-tab-btn ${ti===activeTabIndexByQ[q.id]?'active':''}" onclick="switchTab(${q.id},${ti})">${t.label}</button>`;
+    });
+    html += `</div>`;
+    q.tabs.forEach((t,ti)=>{
+      html += `<div class="ehr-tab-panel ${ti===activeTabIndexByQ[q.id]?'active':''}" id="tabpanel-${q.id}-${ti}">${t.content}</div>`;
+    });
+    html += `</div>`;
+    html += `<div class="stem" style="font-weight:600;font-size:1rem;">${q.question_after_tabs}</div>`;
+  }
+
+  // Comparison table
+  if(q.type==='comparison'){
+    html += `<table class="cmp"><thead><tr>`;
+    q.table.headers.forEach(h=>html += `<th>${h}</th>`);
+    html += `</tr></thead><tbody>`;
+    q.table.rows.forEach(row=>{
+      html += `<tr>`; row.forEach(cell=>html+=`<td>${cell}</td>`); html+=`</tr>`;
+    });
+    html += `</tbody></table>`;
+    html += `<div class="stem" style="font-weight:600;font-size:1rem;">${q.question_after_tabs}</div>`;
+  }
+
+  // Options rendering
+  if(q.type==='mc' || q.type==='comparison' || (q.type==='tab' && q.type_override!=='tab_sata')){
+    html += `<div class="options" id="optsWrap">`;
+    q.options.forEach((opt,oi)=>{
+      const inputType='radio';
+      const selectedCls = (s.selected && s.selected[0]===oi) ? 'selected':'';
+      html += renderOptionHTML(q, oi, opt, inputType, selectedCls, s, 'single');
+    });
+    html += `</div>`;
+  } else if(q.type==='sata' || (q.type==='tab' && q.type_override==='tab_sata')){
+    html += `<div class="hint-line">Select ALL options that apply.</div>`;
+    html += `<div class="options" id="optsWrap">`;
+    q.options.forEach((opt,oi)=>{
+      const selectedCls = (s.selected && s.selected.includes(oi)) ? 'selected':'';
+      html += renderOptionHTML(q, oi, opt, 'checkbox', selectedCls, s, 'multi');
+    });
+    html += `</div>`;
+  } else if(q.type==='bowtie'){
+    html += renderBowtieHTML(q, s);
+  }
+
+  // Action buttons
+  html += `<div class="actions">`;
+  html += `<button class="btn ghost" onclick="prevQuestion()" ${i===0?'disabled':''}>&larr; Previous</button>`;
+  if(!s.submitted){
+    html += `<button class="btn primary" id="submitBtn" onclick="submitAnswer()">Submit Answer</button>`;
+  } else {
+    html += `<button class="btn primary" onclick="nextQuestion()">${i===TOTAL-1?'Finish Exam':'Next \u2192'}</button>`;
+  }
+  html += `</div>`;
+
+  if(s.submitted){
+    html += renderRationale(q, s);
+  }
+
+  card.innerHTML = html;
+  renderNavGrid();
+  document.getElementById('progFill').style.width = `${((i+1)/TOTAL)*100}%`;
+  document.getElementById('progText').textContent = `Question ${i+1} of ${TOTAL}`;
+  const answeredCount = Object.values(state).filter(x=>x.submitted).length;
+  document.getElementById('progAnswered').textContent = `${answeredCount} answered`;
+  updateScoreBadge();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderOptionHTML(q, oi, optText, inputType, selectedCls, s, mode){
+  let extraCls = selectedCls;
+  let disabled = '';
+  if(s.submitted){
+    disabled = 'disabled';
+    const isCorrectOpt = (mode==='single') ? (oi===q.answer) : q.answer.includes(oi);
+    const wasSelected = (mode==='single') ? (s.selected && s.selected[0]===oi) : (s.selected && s.selected.includes(oi));
+    if(isCorrectOpt) extraCls += ' correct';
+    else if(wasSelected && !isCorrectOpt) extraCls += ' incorrect';
+  }
+  return `<label class="opt ${extraCls} ${s.submitted?'disabled':''}">
+    <input type="${inputType}" name="opt-${q.id}" ${disabled}
+      onchange="handleOptionChange(${q.id}, ${oi}, '${mode}')"
+      ${(mode==='multi' && s.selected && s.selected.includes(oi)) ? 'checked':''}
+      ${(mode==='single' && s.selected && s.selected[0]===oi) ? 'checked':''}>
+    <span>${optText}</span>
+  </label>`;
+}
+
+function handleOptionChange(qid, oi, mode){
+  if(!state[qid]) state[qid] = {selected: mode==='multi'?[]:[], submitted:false, correct:false};
+  const s = state[qid];
+  if(mode==='single'){
+    s.selected = [oi];
+  } else {
+    s.selected = s.selected || [];
+    const idx = s.selected.indexOf(oi);
+    if(idx>=0) s.selected.splice(idx,1); else s.selected.push(oi);
+  }
+  renderQuestion(currentIndex);
+}
+
+function renderBowtieHTML(q, s){
+  if(!state[q.id]) state[q.id] = {selected:{condition:undefined, action:[], parameter:[]}, submitted:false, correct:false};
+  const sel = state[q.id].selected;
+  const submitted = state[q.id].submitted;
+  let html = `<div class="bowtie-wrap">`;
+
+  html += `<div class="bowtie-col"><h4>Step 1 · Most Likely Condition (choose 1)</h4><div class="options">`;
+  q.condition_options.forEach((opt,oi)=>{
+    let cls='';
+    if(sel.condition===oi) cls+=' selected';
+    if(submitted){
+      if(oi===q.condition_answer) cls+=' correct';
+      else if(sel.condition===oi) cls+=' incorrect';
+    }
+    html += `<label class="opt${cls} ${submitted?'disabled':''}">
+      <input type="radio" name="bt-cond-${q.id}" ${submitted?'disabled':''}
+        onchange="handleBowtieChange(${q.id},'condition',${oi},false)"
+        ${sel.condition===oi?'checked':''}>
+      <span>${opt}</span></label>`;
+  });
+  html += `</div></div>`;
+
+  html += `<div class="bowtie-center">&#9660; informs &#9660;</div>`;
+
+  html += `<div class="bowtie-col"><h4>Step 2 · Priority Actions (choose ${q.action_answer.length})</h4><div class="options">`;
+  q.action_options.forEach((opt,oi)=>{
+    let cls='';
+    if(sel.action && sel.action.includes(oi)) cls+=' selected';
+    if(submitted){
+      if(q.action_answer.includes(oi)) cls+=' correct';
+      else if(sel.action && sel.action.includes(oi)) cls+=' incorrect';
+    }
+    html += `<label class="opt${cls} ${submitted?'disabled':''}">
+      <input type="checkbox" ${submitted?'disabled':''}
+        onchange="handleBowtieChange(${q.id},'action',${oi},true)"
+        ${sel.action && sel.action.includes(oi)?'checked':''}>
+      <span>${opt}</span></label>`;
+  });
+  html += `</div></div>`;
+
+  html += `<div class="bowtie-col"><h4>Step 3 · Parameters to Monitor (choose ${q.parameter_answer.length})</h4><div class="options">`;
+  q.parameter_options.forEach((opt,oi)=>{
+    let cls='';
+    if(sel.parameter && sel.parameter.includes(oi)) cls+=' selected';
+    if(submitted){
+      if(q.parameter_answer.includes(oi)) cls+=' correct';
+      else if(sel.parameter && sel.parameter.includes(oi)) cls+=' incorrect';
+    }
+    html += `<label class="opt${cls} ${submitted?'disabled':''}">
+      <input type="checkbox" ${submitted?'disabled':''}
+        onchange="handleBowtieChange(${q.id},'parameter',${oi},true)"
+        ${sel.parameter && sel.parameter.includes(oi)?'checked':''}>
+      <span>${opt}</span></label>`;
+  });
+  html += `</div></div>`;
+
+  html += `</div>`;
+  return html;
+}
+
+function handleBowtieChange(qid, field, oi, multi){
+  const s = state[qid];
+  if(!multi){
+    s.selected.condition = oi;
+  } else {
+    s.selected[field] = s.selected[field] || [];
+    const idx = s.selected[field].indexOf(oi);
+    if(idx>=0) s.selected[field].splice(idx,1); else s.selected[field].push(oi);
+  }
+  renderQuestion(currentIndex);
+}
+
+function submitAnswer(){
+  const q = QUESTIONS[currentIndex];
+  if(!state[q.id]) state[q.id] = {selected:null, submitted:false, correct:false};
+  const s = state[q.id];
+
+  if(q.type==='bowtie'){
+    if(s.selected.condition===undefined || !(s.selected.action||[]).length || !(s.selected.parameter||[]).length){
+      alert('Please complete all three parts of the bowtie before submitting.');
+      return;
+    }
+    s.correct = gradeQuestion(q, s.selected);
+  } else {
+    if(!s.selected || s.selected.length===0){
+      alert('Please select an answer before submitting.');
+      return;
+    }
+    s.correct = gradeQuestion(q, s.selected);
+  }
+  s.submitted = true;
+  saveProgress();
+  renderQuestion(currentIndex);
+}
+
+function renderRationale(q, s){
+  const cls = s.correct ? 'right' : 'wrong';
+  const heading = s.correct ? '✓ Correct' : '✗ Incorrect — Review Rationale';
+  return `<div class="rationale-box ${cls}">
+    <h5>${heading}</h5>
+    <div>${q.rationale}</div>
+  </div>`;
+}
+
+function switchTab(qid, ti){
+  activeTabIndexByQ[qid]=ti;
+  renderQuestion(currentIndex);
+}
+
+function nextQuestion(){
+  if(currentIndex < TOTAL-1){
+    currentIndex++;
+    saveProgress();
+    renderQuestion(currentIndex);
+  } else {
+    showSummary();
+  }
+}
+function prevQuestion(){
+  if(currentIndex>0){
+    currentIndex--;
+    saveProgress();
+    renderQuestion(currentIndex);
+  }
+}
+
+function categoryOf(q){
+  const text = q.stem.toLowerCase();
+  if(text.includes('sodium') || text.includes('hyponatr') || text.includes('hypernatr')) return 'Sodium';
+  if(text.includes('potassium') || text.includes('hypokal') || text.includes('hyperkal')) return 'Potassium';
+  if(text.includes('calcium') || text.includes('hypocalc') || text.includes('hypercalc')) return 'Calcium';
+  if(text.includes('magnesium') || text.includes('hypomagnes') || text.includes('hypermagnes')) return 'Magnesium';
+  if(text.includes('phosphat')) return 'Phosphate';
+  return 'Fluid Balance / General Labs';
+}
+
+function showSummary(){
+  document.getElementById('examScreen').style.display='none';
+  document.getElementById('summaryScreen').style.display='block';
+  const answered = QUESTIONS.filter(q=>state[q.id] && state[q.id].submitted);
+  const correct = answered.filter(q=>state[q.id].correct);
+  const pct = answered.length ? Math.round((correct.length/answered.length)*100) : 0;
+  document.getElementById('finalPct').textContent = `${pct}%`;
+  document.getElementById('finalScoreText').textContent =
+    `You answered ${correct.length} of ${answered.length} attempted questions correctly (${answered.length} of ${TOTAL} total questions attempted).`;
+
+  const cats = {};
+  QUESTIONS.forEach(q=>{
+    const cat = categoryOf(q);
+    if(!cats[cat]) cats[cat] = {correct:0, total:0};
+    if(state[q.id] && state[q.id].submitted){
+      cats[cat].total++;
+      if(state[q.id].correct) cats[cat].correct++;
+    }
+  });
+  let breakdown = '';
+  Object.keys(cats).forEach(cat=>{
+    const c = cats[cat];
+    if(c.total===0) return;
+    const p = Math.round((c.correct/c.total)*100);
+    breakdown += `<div class="cat-row"><span>${cat}</span><span>${c.correct}/${c.total} (${p}%)</span></div>`;
+  });
+  document.getElementById('catBreakdown').innerHTML = breakdown || '<p style="text-align:center;">No questions answered yet.</p>';
+}
+
+function reviewMissed(){
+  const missedIdx = QUESTIONS.findIndex(q=>state[q.id] && state[q.id].submitted && !state[q.id].correct);
+  if(missedIdx===-1){
+    alert('Great work — no missed questions to review! 🎉');
+    return;
+  }
+  document.getElementById('summaryScreen').style.display='none';
+  document.getElementById('examScreen').style.display='block';
+  currentIndex = missedIdx;
+  renderQuestion(currentIndex);
+}
+
+// Init
+loadProgress();
+updateScoreBadge();
+const answeredAny = Object.values(state).some(s=>s.submitted);
+if(answeredAny || currentIndex>0){
+  // auto-resume into exam screen if there's saved progress
+}
+</script>
+</body>
+</html>
